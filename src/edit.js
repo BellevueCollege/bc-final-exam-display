@@ -41,6 +41,10 @@ export default function Edit( props ) {
 	const day2Formatted = (day2 != '' ? dateFormat(day2,"dddd, m/d") : '[no date selected]');
 	const day3Formatted = (day3 != '' ? dateFormat(day3,"dddd, m/d") : '[no date selected]');
 
+	const mondayWednesdayHeadingId = `bc-final-exam-mw-${ quarter }${ quarter_year }`;
+	const tuesdayThursdayHeadingId = `bc-final-exam-tth-${ quarter }${ quarter_year }`;
+	const noteHeadingId = quarter + quarter_year;
+
 	let helpBox;
 	if ( props.isSelected ) {
 		helpBox = (
@@ -163,23 +167,24 @@ export default function Edit( props ) {
 			<div className="card mb-3 text-white bg-primary mw-100 p-0">
 				<RichText
 					tagName="h3"
+					id={ mondayWednesdayHeadingId }
 					className="card-heading px-3 py-2 mb-0"
 					onChange={ ( newContent ) => { setAttributes( { first_label: newContent } ) } }
 					value={ first_label }
 				/>
 				<div className="table-responsive final-exam-table card-table bg-light text-dark">
-					<table className="table table-striped ">
+					<table className="table table-striped " aria-labelledby={ mondayWednesdayHeadingId }>
 						<thead>
 							<tr>
-								<th className="first-col">Class Time</th>
-								<th className="second-col">Exam Day</th>
-								<th className="third-col">Exam Time</th>
+								<th scope="col" className="first-col">Class Time</th>
+								<th scope="col" className="second-col">Exam Day</th>
+								<th scope="col" className="third-col">Exam Time</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
 								<td>6:30 a.m.</td>
-								<td colspan="2"><a href={'#' + quarter}>See note below</a></td>
+								<td colSpan="2"><a href={ '#' + noteHeadingId }>Exam information for 6:30 a.m. and evening classes</a></td>
 							</tr>
 							<tr>
 								<td>7:30 a.m.</td>
@@ -241,17 +246,18 @@ export default function Edit( props ) {
 			<div className="card mb-3 text-white bg-primary mw-100 p-0">
 				<RichText
 					tagName="h3"
+					id={ tuesdayThursdayHeadingId }
 					className="panel-title px-3 py-2 mb-0"
 					onChange = { (newContent) => { setAttributes({second_label: newContent})} }
 					value={second_label}
 				/>
 				<div className="table-responsive final-exam-table card-table bg-light text-dark">
-					<table className="table table-striped ">
+					<table className="table table-striped " aria-labelledby={ tuesdayThursdayHeadingId }>
 						<thead>
 							<tr>
-								<th className="first-col">Class Time</th>
-								<th className="second-col">Exam Day</th>
-								<th className="third-col">Exam Time</th>
+								<th scope="col" className="first-col">Class Time</th>
+								<th scope="col" className="second-col">Exam Day</th>
+								<th scope="col" className="third-col">Exam Time</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -287,7 +293,8 @@ export default function Edit( props ) {
 				</div>
 			</div> {/*end panel panel-primary */}
 
-			<h3 id={ quarter }>6:30 a.m. and Evening Classes at Main Campus</h3>
+			{ /* tabIndex=-1 so in-page links move focus to this heading */ }
+			<h3 id={ noteHeadingId } tabIndex={ -1 }>6:30 a.m. and Evening Classes at Main Campus</h3>
 			<p>Final exams for 6:30 a.m. and Evening credit classes (i.e. start time of 5:00 p.m. or later) at Main Campus will take place during regular class hours during finals week unless otherwise arranged with the approval of the Academic Affairs Office.</p>
 
 		</div>, // end wp-block-bcfed-block-bc-final-exam-display
